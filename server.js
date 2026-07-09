@@ -31,7 +31,8 @@ if (!r.ok) {
 return res.status(r.status).json({ error: data?.error?.message || 'Erro na API' });
 }
 
-const reply = data.content?.[0]?.text || 'Resposta vazia.';
+    const textBlock = data.content?.find(c => c.type === 'text');
+            const reply = textBlock?.text || 'Resposta vazia.';
 res.json({ reply });
 } catch (err) {
 res.status(500).json({ error: err.message });
