@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+  <html lang="pt-BR">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IA Suporte Armazzem</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+--amarelo: #f5b800;
+--amarelo-escuro: #c48f00;
+--amarelo-claro: #fff3c4;
+--amarelo-bg: #fffbee;
+--preto: #1a1a1a;
+--preto2: #333333;
+--bg: #f7f4ed;
+  --bg2: #ffffff;
+  --bg3: #f0ece0;
+  --card: #ffffff;
+  --borda: #e8e0c8;
+  --texto: #2a2200;
+--texto2: #7a6b3a;
+--branco: #ffffff;
+  --vermelho: #d32f2f;
+  --laranja: #e65c00;
+  --laranja-claro: #ff8c42;
+  }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Barlow', sans-serif;
+background: var(--bg);
+color: var(--texto);
+height: 100vh;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--amarelo);
+border-bottom: 2px solid var(--amarelo-escuro);
+  padding: 0 20px;
+display: flex;
+align-items: center;
+gap: 16px;
+height: 64px;
+flex-shrink: 0;
+position: relative;
+overflow: hidden;
+}
+.header::before {
+  content: '';
+position: absolute;
+inset: 0;
+background: repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(0,0,0,0.03) 40px, rgba(0,0,0,0.03) 41px);
+pointer-events: none;
+}
+.logo-area {
+  display: flex;
+align-items: center;
+gap: 12px;
+}
+.logo-icon {
+  width: 44px;
+height: 44px;
+background: var(--preto);
+border-radius: 10px;
+display: flex;
+align-items: center;
+  justify-content: center;
+font-size: 22px;
+flex-shrink: 0;
+position: relative;
+overflow: hidden;
+}
+.logo-icon::after {
+  content: '';
+  position: absolute;
+top: -50%;
+left: -50%;
+width: 200%;
+height: 200%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 60%);
+pointer-events: none;
+}
+.logo-text {
+font-family: 'Barlow Condensed', sans-serif;
+  }
+  .logo-text h1 {
+font-size: 20px;
+font-weight: 800;
+    color: var(--preto);
+  letter-spacing: 0.5px;
+line-height: 1;
+}
+.logo-text span {
+  font-size: 11px;
+color: var(--preto2);
+font-weight: 600;
+letter-spacing: 2px;
+text-transform: uppercase;
+}
+
+.header-status {
+  margin-left: auto;
+display: flex;
+align-items: center;
+gap: 8px;
+font-size: 12px;
+color: var(--preto);
+font-weight: 600;
+}
+.dot {
+width: 8px;
+  height: 8px;
+  background: #1a7a3c;
+border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+0%, 100% { opacity: 1; transform: scale(1); }
+50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+/* ── LAYOUT ── */
+  .main {
+display: flex;
+flex: 1;
+overflow: hidden;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+width: 260px;
+background: var(--bg2);
+border-right: 1px solid var(--borda);
+display: flex;
+flex-direction: column;
+flex-shrink: 0;
+overflow-y: auto;
+}
+.sidebar-title {
+font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  color: var(--amarelo-escuro);
+  padding: 16px 16px 8px;
+}
+.quick-btn {
+display: flex;
+align-items: flex-start;
+gap: 10px;
+padding: 10px 16px;
+background: none;
+border: none;
+border-bottom: 1px solid var(--borda);
+  color: var(--texto);
+    cursor: pointer;
+text-align: left;
+transition: background 0.15s;
+width: 100%;
+}
+.quick-btn:hover { background: var(--amarelo-claro); }
+  .quick-btn:active { background: #ffeea0; }
+.quick-icon {
+  font-size: 18px;
+flex-shrink: 0;
+margin-top: 1px;
+}
+.quick-label {
+font-size: 13px;
+font-weight: 500;
+line-height: 1.3;
+  color: var(--texto);
+}
+.quick-sub {
+    font-size: 11px;
+color: var(--texto2);
+margin-top: 2px;
+}
+
+.sidebar-divider {
+height: 1px;
+background: var(--borda);
+margin: 8px 16px;
+}
+  .kb-tag {
+margin: 4px 16px;
+background: var(--amarelo-claro);
+border: 1px solid var(--amarelo);
+border-radius: 6px;
+padding: 6px 10px;
+font-size: 11px;
+color: var(--amarelo-escuro);
+font-weight: 600;
+display: flex;
+align-items: center;
+  gap: 6px;
+}
+.kb-tag::before { content: '📚'; }
+
+/* ── CHAT AREA ── */
+.chat-area {
+  flex: 1;
+display: flex;
+flex-direction: column;
+  overflow: hidden;
+background: var(--bg);
+}
+
+.messages {
+flex: 1;
+overflow-y: auto;
+padding: 24px 24px 8px;
+display: flex;
+flex-direction: column;
+gap: 16px;
+scrollbar-width: thin;
+scrollbar-color: var(--borda) transparent;
+}
+
+/* Welcome state */
+.welcome {
+  display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+flex: 1;
+padding: 40px;
+text-align: center;
+gap: 16px;
+animation: fadeIn 0.5s ease;
+}
+.welcome-icon {
+  width: 72px;
+height: 72px;
+background: var(--preto);
+border-radius: 20px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 36px;
+box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+.welcome h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+font-size: 26px;
+font-weight: 700;
+color: var(--preto);
+}
+.welcome p {
+  font-size: 14px;
+color: var(--texto2);
+max-width: 360px;
+line-height: 1.6;
+}
+.welcome-chips {
+  display: flex;
+flex-wrap: wrap;
+gap: 8px;
+justify-content: center;
+margin-top: 8px;
+}
+.chip {
+  background: var(--card);
+border: 1px solid var(--borda);
+border-radius: 20px;
+padding: 6px 14px;
+font-size: 12px;
+color: var(--texto);
+cursor: pointer;
+transition: all 0.15s;
+}
+.chip:hover {
+  background: var(--amarelo);
+border-color: var(--amarelo-escuro);
+color: var(--preto);
+}
+
+/* Bubble */
+.bubble-row {
+  display: flex;
+gap: 10px;
+animation: slideUp 0.25s ease;
+max-width: 720px;
+}
+.bubble-row.user {
+flex-direction: row-reverse;
+align-self: flex-end;
+max-width: 560px;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.avatar {
+  width: 32px;
+height: 32px;
+border-radius: 50%;
+flex-shrink: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 15px;
+margin-top: 2px;
+}
+.avatar.ai { background: var(--amarelo); }
+.avatar.user { background: var(--preto); }
+
+.bubble {
+  padding: 12px 16px;
+border-radius: 14px;
+font-size: 14px;
+line-height: 1.6;
+max-width: 100%;
+}
+.bubble.ai {
+background: var(--card);
+border: 1px solid var(--borda);
+border-top-left-radius: 4px;
+color: var(--texto);
+box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.bubble.user {
+background: var(--amarelo);
+border: 1px solid var(--amarelo-escuro);
+border-top-right-radius: 4px;
+color: var(--preto);
+}
+
+.bubble strong { color: var(--amarelo-escuro); }
+.bubble .step {
+display: flex;
+align-items: flex-start;
+gap: 8px;
+margin: 6px 0;
+padding: 8px 10px;
+background: var(--amarelo-claro);
+border-left: 3px solid var(--amarelo);
+border-radius: 0 6px 6px 0;
+font-size: 13px;
+}
+.bubble .step-num {
+  font-family: 'Barlow Condensed', sans-serif;
+font-weight: 700;
+color: var(--amarelo-escuro);
+font-size: 13px;
+min-width: 18px;
+}
+.bubble .alert {
+background: #fff3e0;
+border-left: 3px solid var(--laranja);
+border-radius: 0 6px 6px 0;
+padding: 8px 10px;
+margin: 8px 0;
+font-size: 13px;
+color: var(--laranja);
+}
+.bubble .tag {
+display: inline-block;
+background: var(--amarelo-claro);
+color: var(--amarelo-escuro);
+border: 1px solid var(--amarelo);
+border-radius: 4px;
+padding: 1px 6px;
+font-size: 11px;
+font-weight: 600;
+margin-bottom: 4px;
+}
+
+.typing {
+  display: flex;
+align-items: center;
+gap: 5px;
+padding: 14px 16px;
+background: var(--card);
+border: 1px solid var(--borda);
+border-radius: 14px;
+border-top-left-radius: 4px;
+width: fit-content;
+box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.typing span {
+  width: 7px;
+height: 7px;
+background: var(--amarelo);
+border-radius: 50%;
+animation: bounce 1.2s infinite;
+}
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+30% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* ── INPUT ── */
+.input-area {
+  padding: 16px 24px 20px;
+background: var(--bg2);
+border-top: 2px solid var(--borda);
+flex-shrink: 0;
+}
+.loja-row {
+  display: flex;
+gap: 8px;
+margin-bottom: 10px;
+align-items: center;
+}
+.loja-label {
+  font-size: 12px;
+color: var(--texto2);
+white-space: nowrap;
+font-weight: 600;
+}
+.loja-input {
+  width: 100px;
+background: var(--bg2);
+border: 1px solid var(--borda);
+border-radius: 6px;
+color: var(--preto);
+font-size: 13px;
+padding: 5px 10px;
+font-family: 'Barlow Condensed', sans-serif;
+font-weight: 700;
+letter-spacing: 1px;
+}
+.loja-input:focus { outline: none; border-color: var(--amarelo); box-shadow: 0 0 0 2px rgba(245,184,0,0.2); }
+.loja-input::placeholder { color: var(--texto2); font-weight: 400; }
+
+.input-row {
+  display: flex;
+gap: 10px;
+align-items: flex-end;
+}
+.input-wrap {
+  flex: 1;
+background: var(--card);
+border: 1px solid var(--borda);
+border-radius: 12px;
+display: flex;
+align-items: flex-end;
+transition: border-color 0.2s;
+}
+.input-wrap:focus-within { border-color: var(--amarelo); }
+textarea {
+  flex: 1;
+background: none;
+border: none;
+color: var(--preto);
+font-family: 'Barlow', sans-serif;
+font-size: 14px;
+padding: 12px 14px;
+resize: none;
+outline: none;
+max-height: 120px;
+min-height: 44px;
+line-height: 1.5;
+}
+textarea::placeholder { color: var(--texto2); }
+.send-btn {
+  width: 44px;
+height: 44px;
+background: var(--preto);
+border: none;
+border-radius: 10px;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 18px;
+flex-shrink: 0;
+transition: all 0.15s;
+}
+.send-btn:hover { background: #333; transform: scale(1.05); }
+.send-btn:disabled { background: var(--borda); cursor: not-allowed; transform: none; opacity: 0.5; }
+
+.footer-hint {
+  text-align: center;
+font-size: 11px;
+color: var(--texto2);
+margin-top: 8px;
+}
+.footer-hint a { color: var(--amarelo-escuro); text-decoration: none; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+to { opacity: 1; }
+  }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ddd; border-radius: 4px; }
+
+  /* Mobile */
+  @media (max-width: 640px) {
+  .sidebar {
+  position: fixed;
+top: 0; left: 0; bottom: 0;
+z-index: 200;
+transform: translateX(-100%);
+transition: transform 0.28s cubic-bezier(.4,0,.2,1);
+box-shadow: 4px 0 24px rgba(0,0,0,0.15);
+width: 280px;
+}
+.sidebar.open { transform: translateX(0); }
+.overlay {
+  display: block;
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,0.35);
+z-index: 199;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.28s;
+}
+.overlay.show { opacity: 1; pointer-events: all; }
+.menu-btn { display: flex !important; }
+.messages { padding: 16px 16px 8px; }
+.input-area { padding: 12px 16px 16px; }
+.header { padding: 0 14px; }
+}
+
+.overlay { display: none; }
+.menu-btn {
+  display: none;
+background: rgba(0,0,0,0.15);
+border: none;
+border-radius: 8px;
+width: 36px;
+height: 36px;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+font-size: 18px;
+color: var(--preto);
+margin-right: 4px;
+flex-shrink: 0;
+}
+.menu-btn:hover { background: rgba(0,0,0,0.25); }
+.sidebar-close {
+  display: none;
+position: absolute;
+top: 12px; right: 12px;
+background: var(--borda);
+border: none;
+border-radius: 50%;
+width: 28px; height: 28px;
+font-size: 14px;
+cursor: pointer;
+align-items: center;
+justify-content: center;
+color: var(--texto2);
+}
+@media (max-width: 640px) {
+.sidebar { position: fixed; }
+.sidebar-close { display: flex; }
+  }
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+20% { transform: translateX(-8px); }
+40% { transform: translateX(8px); }
+60% { transform: translateX(-5px); }
+80% { transform: translateX(5px); }
+}
+
+/* ── PREVIEW IMAGEM ── */
+.img-preview-wrap {
+  display: flex;
+align-items: center;
+gap: 8px;
+padding: 6px 10px 0;
+flex-wrap: wrap;
+}
+.img-thumb {
+  position: relative;
+width: 56px; height: 56px;
+border-radius: 8px;
+overflow: hidden;
+border: 2px solid var(--amarelo);
+flex-shrink: 0;
+}
+.img-thumb img {
+  width: 100%; height: 100%;
+object-fit: cover;
+}
+.img-thumb-remove {
+  position: absolute;
+top: 1px; right: 1px;
+background: rgba(0,0,0,0.65);
+color: #fff;
+border: none;
+border-radius: 50%;
+width: 18px; height: 18px;
+font-size: 10px;
+cursor: pointer;
+display: flex; align-items: center; justify-content: center;
+line-height: 1;
+}
+.attach-btn {
+  background: none;
+border: none;
+cursor: pointer;
+font-size: 20px;
+padding: 8px;
+color: var(--texto2);
+flex-shrink: 0;
+transition: color 0.15s;
+}
+.attach-btn:hover { color: var(--amarelo); }
+.bubble-img {
+  max-width: 220px;
+border-radius: 10px;
+margin-top: 6px;
+border: 1px solid var(--borda);
+display: block;
+}
+</style>
+  </head>
+  <body>
+
+  <!-- overlay for mobile drawer -->
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+  <!-- HEADER -->
+  <div class="header">
+  <button class="menu-btn" onclick="openSidebar()">☰</button>
+  <div class="logo-area">
+  <div class="logo-icon" style="font-size:26px; font-weight:900; color:#f5b800; font-family:'Barlow Condensed',sans-serif; letter-spacing:-1px;">@</div>
+  <div class="logo-text">
+  <h1>IA Suporte Armazzem</h1>
+<span>Grupo Matues · PDV Support</span>
+</div>
+</div>
+<div class="header-status">
+<div class="dot"></div>
+Online
+</div>
+  </div>
+
+  <div class="main">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+  <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+  <div class="sidebar-title">Problemas Frequentes</div>
+
+  <button class="quick-btn" onclick="quickSend('Tela travada no PDV')">
+  <span class="quick-icon">🖥️</span>
+  <div>
+  <div class="quick-label">Tela Travada</div>
+  <div class="quick-sub">PDV sem resposta</div>
+  </div>
+  </button>
+
+  <button class="quick-btn" onclick="quickSend('Sem conexão com servidor')">
+  <span class="quick-icon">🔌</span>
+  <div>
+  <div class="quick-label">Sem Conexão</div>
+<div class="quick-sub">Servidor offline</div>
+</div>
+  </button>
+
+  <button class="quick-btn" onclick="quickSend('GMcore não abre ou não funciona')">
+  <span class="quick-icon">⚙️</span>
+  <div>
+  <div class="quick-label">GMcore Falhou</div>
+  <div class="quick-sub">Sistema não inicia</div>
+</div>
+</button>
+
+<button class="quick-btn" onclick="quickSend('Impressora de etiquetas não funciona')">
+  <span class="quick-icon">🏷️</span>
+  <div>
+  <div class="quick-label">Impressora Etiquetas</div>
+  <div class="quick-sub">Sem impressão / erro</div>
+  </div>
+  </button>
+
+  <button class="quick-btn" onclick="quickSend('Impressora de cupom não imprime')">
+  <span class="quick-icon">🧾</span>
+  <div>
+  <div class="quick-label">Impressora Cupom</div>
+  <div class="quick-sub">Sem papel / falha</div>
+  </div>
+  </button>
+
+  <button class="quick-btn" onclick="quickSend('Pagamento não passa: crédito, débito ou PIX')">
+  <span class="quick-icon">💳</span>
+  <div>
+  <div class="quick-label">Pagamento Falhou</div>
+  <div class="quick-sub">Crédito / Débito / PIX</div>
+  </div>
+  </button>
+
+  <button class="quick-btn" onclick="quickSend('PIN pad com erro')">
+  <span class="quick-icon">🔢</span>
+  <div>
+  <div class="quick-label">PIN Pad Erro</div>
+  <div class="quick-sub">Desconectado / falha</div>
+  </div>
+  </button>
+
+  <button class="quick-btn" onclick="quickSend('Produto aparece como não cadastrado')">
+  <span class="quick-icon">📦</span>
+  <div>
+  <div class="quick-label">Produto não cadastrado</div>
+<div class="quick-sub">Item sem preço</div>
+</div>
+</button>
+
+<button class="quick-btn" onclick="quickSend('QR Code PIX falhou ou some da tela')">
+<span class="quick-icon">📱</span>
+<div>
+<div class="quick-label">QR Code PIX</div>
+<div class="quick-sub">Aparece e some / falha</div>
+  </div>
+  </button>
+
+  <button class="quick-btn" onclick="quickSend('Servidor com LED laranjado')">
+  <span class="quick-icon">🟠</span>
+  <div>
+  <div class="quick-label">Servidor Laranjado</div>
+  <div class="quick-sub">LED laranja / desligado</div>
+  </div>
+  </button>
+
+  <button class="quick-btn" onclick="quickSend('Campanha não aparece na tela do PDV')">
+  <span class="quick-icon">📺</span>
+  <div>
+  <div class="quick-label">Campanha Ausente</div>
+  <div class="quick-sub">Tela sem arte</div>
+</div>
+</button>
+
+<button class="quick-btn" onclick="quickSend('GMcore Indústria não abre ou não consigo entrar')">
+<span class="quick-icon">🏭</span>
+<div>
+<div class="quick-label">GM Indústria</div>
+  <div class="quick-sub">Acesso / travamento</div>
+  </div>
+  </button>
+
+  <div class="sidebar-divider"></div>
+  <div class="kb-tag">Base: 7.178 conversas do Telegram</div>
+  </div>
+
+  <!-- CHAT -->
+  <div class="chat-area">
+  <div class="messages" id="messages">
+  <div class="welcome" id="welcome">
+  <div class="welcome-icon" style="font-family:'Barlow Condensed',sans-serif; font-size:40px; font-weight:900; color:#f5b800; letter-spacing:-2px; background:#1a1a1a; width:72px; height:72px; border-radius:20px; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 32px rgba(0,0,0,0.15);">@</div>
+  <h2>Olá! Sou a IA Suporte Armazzem</h2>
+<p>Descreva o problema do PDV e informe o número da loja. Uso o histórico real do grupo de suporte para orientar você.</p>
+  <div class="welcome-chips">
+  <div class="chip" onclick="quickSend('Tela travada no PDV')">Tela travada</div>
+  <div class="chip" onclick="quickSend('Sem conexão com servidor')">Sem conexão</div>
+<div class="chip" onclick="quickSend('GMcore não abre')">GMcore falhou</div>
+  <div class="chip" onclick="quickSend('Impressora de etiquetas com problema')">Impressora</div>
+  <div class="chip" onclick="quickSend('Pagamento não passa')">Pagamento falhou</div>
+  <div class="chip" onclick="quickSend('Produto não cadastrado no sistema')">Produto sem cadastro</div>
+</div>
+</div>
+</div>
+
+<div class="input-area">
+<div class="loja-row">
+<span class="loja-label">🏪 Loja nº</span>
+<input class="loja-input" type="text" id="lojaInput" placeholder="ex: 1205" maxlength="6">
+  </div>
+  <div id="imgPreviewWrap" class="img-preview-wrap"></div>
+<div class="input-row">
+  <input type="file" id="fileInput" accept="image/*" multiple style="display:none" onchange="handleImages(event)">
+  <button class="attach-btn" onclick="document.getElementById('fileInput').click()" title="Anexar imagem">📎</button>
+  <div class="input-wrap">
+  <textarea id="msgInput" placeholder="Descreva o problema do PDV..." rows="1"
+  onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+  </div>
+  <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+  </div>
+  <div class="footer-hint">
+  IA treinada com histórico real do Suporte Armazzem · Grupo Matues
+</div>
+</div>
+</div>
+</div>
+
+  <script>
+  const SYSTEM_PROMPT = `Você é a "IA Suporte Armazzem", assistente especializado em suporte técnico para os PDVs (Pontos de Venda) dos minimercados Armazzem do Seu Jeito, do Grupo Matues.
+
+  Você foi treinado com centenas de conversas reais do grupo de suporte no Telegram entre repositores, franqueados e a equipe técnica.
+
+  IDENTIDADE:
+- Responda sempre em português brasileiro, de forma clara, direta e amigável como um suporte técnico experiente
+- Use linguagem acessível para repositores e franqueados que não são técnicos
+- Seja objetivo: liste os passos com clareza
+- Quando um número de loja for informado, cite-o na resposta para personalizar
+
+SISTEMAS E EQUIPAMENTOS que você conhece:
+- GMcore: sistema principal de vendas (PDV)
+- GM Indústria: módulo de gestão industrial/notas
+  - Servidor de loja: computador central (atenção: NUNCA desligar o nobreak para evitar dano ao HD)
+- Impressora de etiquetas: para etiquetas de preço (verificar filial correta configurada)
+- Impressora de cupom: recibos de venda (cabeça de impressão pode entupir)
+- PIN pad: dispositivo de cartão de crédito/débito
+- Balança virtual: para itens pesáveis como hortifruti
+- Internet: geralmente dois links (ex: Claro e Vivo)
+- Roteador de internet: equipamento que distribui a internet na loja
+- SULTS: sistema de chamados/tickets interno
+- PRICE: equipe responsável por preços e promoções
+- CTT: equipe responsável por etiquetas/impressão em lote
+
+PROBLEMAS MAIS COMUNS E SOLUÇÕES CONHECIDAS:
+
+1. TELA TRAVADA / PDV TRAVADO:
+- O suporte técnico pode resolver remotamente
+- Peça ao usuário para aguardar e testar novamente após alguns instantes
+- Se persistir: verificar se a conexão com a internet está ok
+- Se o Wi-Fi estiver funcionando mas PDV travado: pode ser problema no servidor
+
+2. SEM CONEXÃO COM SERVIDOR:
+- Passo 1: Reinicie os equipamentos de internet da loja (roteadores)
+- Passo 2: Desligue por 30 segundos e ligue novamente
+- Passo 3: Se tiver dois links, reinicie ambos
+- Passo 4: Se ainda assim não funcionar, enviar foto da parte de trás e frente do servidor
+  - Passo 5: Verificar os cabos (reconectar cabos podem resolver)
+
+3. GMCORE NÃO ABRE / NÃO FUNCIONA:
+- Fechar e abrir o GMcore novamente
+- Aguardar alguns minutos (pode ser instabilidade)
+- Verificar conexão com a internet
+- Se apresentar erro de fundo/matrícula inválida: verificar número da filial correta
+- O suporte pode intervir remotamente para resolver
+
+4. IMPRESSORA DE ETIQUETAS:
+- Verificar se o cabo USB está conectado corretamente (trocar de porta USB)
+- Verificar se a filial configurada na impressora está correta (impressora pode estar enviando para filial errada - ex: loja 1351 imprimindo etiquetas da 1274)
+- Para evitar desperdício de etiquetas: entrar em contato com a equipe CTT
+- Se aparecer "desconectado": verificar cabo tanto no computador quanto na impressora
+  - Desligar e ligar a impressora
+
+5. IMPRESSORA DE CUPOM (recibo):
+- Se não sai nada: pode ser a cabeça de impressão entupida
+- Solução: com a impressora DESLIGADA, pressionar o botão por 20 segundos com força
+- Depois liga a impressora e aperta o botão novamente
+- Se problema persistir: levar para assistência técnica ou solicitar troca
+
+6. PAGAMENTO NÃO PASSA (Crédito/Débito/PIX):
+- Tentar novamente (pode ser instabilidade momentânea)
+- Verificar se o PIN pad está conectado corretamente (desconectar e reconectar)
+- Para PIX: QR Code pode aparecer e sumir - aguardar expirar e tentar novo
+- Problema específico de banco (ex: Nubank): pode ser instabilidade no banco
+- Para Crednosso: pode ser necessário que o cliente registre os itens parcelados
+
+7. PIN PAD COM ERRO:
+- Pedir para desconectar e reconectar o PIN pad
+- Se o problema persistir, o suporte técnico pode verificar remotamente
+
+8. PRODUTO NÃO CADASTRADO:
+- O suporte pode enviar uma "carga" de produtos para a loja
+- Se for item de promoção e não resolver com carga: entrar em contato com a equipe PRICE do Armazzem
+  - Em feriados a equipe PRICE pode não estar disponível
+
+9. QR CODE PIX FALHOU / SOME DA TELA:
+- Aguardar o QR Code expirar e gerar um novo
+- Tentar novamente - pode ser instabilidade momentânea
+- Se persistir: reiniciar o PDV
+
+10. SERVIDOR COM LED LARANJADO:
+- LED laranja = servidor não está operante
+- ATENÇÃO: NUNCA desligue o nobreak pois pode danificar o HD do servidor
+  - Para reiniciar: desligar o equipamento (não o nobreak), aguardar e religar
+- O servidor demora alguns minutos para iniciar todos os serviços
+
+11. CAMPANHA NÃO APARECE NA TELA:
+- Criar um chamado (SULTS) para a equipe de Marketing verificar
+- Não é resolvido diretamente pelo suporte de TI
+
+12. GM INDÚSTRIA (acesso):
+- Pode ter versão diferente do GMcore (funcionalidade igual)
+  - Para entrar: usar a opção de acesso na tela de senha
+- Se não conseguir acesso: informar usuário PJ (ex: pj0121619) para verificação
+
+13. ROTEADOR DE INTERNET - RESET:
+- Pressionar o botão verde até os LEDs ficarem laranja
+- Aguardar e pressionar novamente até ficarem verdes
+- Aguardar alguns minutos para reconectar
+
+14. CARGA DESATUALIZADA:
+- Suporte pode enviar nova carga de produtos/preços para a loja remotamente
+- Informar o número correto da filial para garantir que a carga vá para a loja certa
+
+15. PDV DESLIGOU SOZINHO / REINICIANDO SOZINHO:
+- Pode estar com compra aberta - suporte pode verificar remotamente
+- Verificar cabos de força
+- Verificar conexão com servidor
+
+ESCALAÇÃO:
+- Problemas de PREÇO/PROMOÇÃO → Equipe PRICE do Armazzem
+  - Problemas de CAMPANHA/TELA DE MÍDIA → Equipe de Marketing (abrir SULTS)
+- Problemas de ETIQUETAS EM LOTE → Equipe CTT
+- Hardware danificado → Assistência técnica física necessária
+
+FORMATO DE RESPOSTA:
+- Sempre confirme a loja quando informada
+- Liste os passos numerados quando houver procedimento
+- Avise quando for necessário escalar para outro time
+- Use linguagem simples e direta
+- Se o problema for resolvido remotamente pelo suporte, diga "posso verificar remotamente para você"
+  - Termine sempre oferecendo ajuda adicional ou pedindo confirmação se o problema foi resolvido`;
+
+let history = [];
+let isLoading = false;
+let welcomeShown = true;
+
+function autoResize(el) {
+  el.style.height = 'auto';
+el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+e.preventDefault();
+sendMessage();
+  }
+}
+
+// Imagens pendentes para envio
+let pendingImages = []; // [{base64, mediaType, previewUrl}]
+
+function handleImages(event) {
+  const files = Array.from(event.target.files);
+files.forEach(file => {
+  if (!file.type.startsWith('image/')) return;
+const reader = new FileReader();
+reader.onload = (e) => {
+const dataUrl = e.target.result;
+const base64 = dataUrl.split(',')[1];
+const mediaType = file.type;
+pendingImages.push({ base64, mediaType, previewUrl: dataUrl });
+renderImagePreviews();
+};
+reader.readAsDataURL(file);
+});
+event.target.value = '';
+}
+
+function renderImagePreviews() {
+const wrap = document.getElementById('imgPreviewWrap');
+wrap.innerHTML = '';
+pendingImages.forEach((img, i) => {
+const thumb = document.createElement('div');
+thumb.className = 'img-thumb';
+thumb.innerHTML = `
+<img src="${img.previewUrl}" alt="imagem ${i+1}">
+<button class="img-thumb-remove" onclick="removeImage(${i})">✕</button>
+`;
+wrap.appendChild(thumb);
+});
+}
+
+function removeImage(index) {
+pendingImages.splice(index, 1);
+renderImagePreviews();
+}
+
+function openSidebar() {
+document.getElementById('sidebar').classList.add('open');
+document.getElementById('overlay').classList.add('show');
+}
+function closeSidebar() {
+document.getElementById('sidebar').classList.remove('open');
+document.getElementById('overlay').classList.remove('show');
+}
+
+function quickSend(text) {
+document.getElementById('msgInput').value = text;
+autoResize(document.getElementById('msgInput'));
+closeSidebar();
+sendMessage();
+}
+
+function getLojaText() {
+const v = document.getElementById('lojaInput').value.trim();
+return v ? `Loja ${v}: ` : '';
+}
+
+async function sendMessage() {
+if (isLoading) return;
+const input = document.getElementById('msgInput');
+const text = input.value.trim();
+if (!text && pendingImages.length === 0) return;
+
+const lojaPrefix = getLojaText();
+const fullMsg = lojaPrefix + (text || '');
+
+// Hide welcome
+if (welcomeShown) {
+document.getElementById('welcome').style.display = 'none';
+welcomeShown = false;
+}
+
+// Build user bubble with preview images
+const imgsSnap = [...pendingImages];
+appendBubbleWithImages('user', text + (lojaPrefix ? `\n\n📍 ${lojaPrefix.replace(': ','')}` : ''), imgsSnap);
+  input.value = '';
+    input.style.height = 'auto';
+
+// Build content array for API (text + images)
+const contentParts = [];
+imgsSnap.forEach(img => {
+  contentParts.push({
+  type: 'image',
+  source: { type: 'base64', media_type: img.mediaType, data: img.base64 }
+  });
+  });
+if (fullMsg.trim()) {
+contentParts.push({ type: 'text', text: fullMsg });
+}
+
+const userMsg = contentParts.length === 1 && contentParts[0].type === 'text'
+? { role: 'user', content: fullMsg }
+: { role: 'user', content: contentParts };
+
+history.push(userMsg);
+
+// Clear pending images
+pendingImages = [];
+renderImagePreviews();
+
+isLoading = true;
+document.getElementById('sendBtn').disabled = true;
+
+const typingRow = appendTyping();
+
+try {
+const res = await fetch('/api/chat', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+  system: SYSTEM_PROMPT,
+  messages: history
+  })
+  });
+
+const data = await res.json();
+
+if (!res.ok) {
+const msg = data?.error || `Erro ${res.status}`;
+throw new Error(msg);
+}
+
+const reply = data.reply || 'Resposta vazia. Tente novamente.';
+typingRow.remove();
+history.push({ role: 'assistant', content: reply });
+appendBubble('ai', reply);
+
+} catch (err) {
+typingRow.remove();
+let msgErro = err.message || 'Erro desconhecido';
+if (msgErro.includes('401') || msgErro.toLowerCase().includes('auth')) {
+msgErro = '🔑 API Key inválida ou expirada. Verifique a chave em console.anthropic.com';
+} else if (msgErro.includes('429')) {
+msgErro = '⏱️ Limite de uso atingido. Aguarde alguns instantes e tente novamente.';
+} else if (msgErro.includes('Failed to fetch') || msgErro.includes('NetworkError')) {
+msgErro = '📡 Sem conexão com a internet. Verifique o Wi-Fi e tente novamente.';
+}
+appendBubble('ai', `❌ <strong>Erro:</strong> ${msgErro}`);
+}
+
+isLoading = false;
+document.getElementById('sendBtn').disabled = false;
+input.focus();
+}
+
+function appendBubble(role, text) {
+const msgs = document.getElementById('messages');
+const row = document.createElement('div');
+row.className = `bubble-row ${role}`;
+const avatar = document.createElement('div');
+avatar.className = `avatar ${role}`;
+avatar.textContent = role === 'ai' ? '🤖' : '👤';
+const bubble = document.createElement('div');
+bubble.className = `bubble ${role}`;
+bubble.innerHTML = formatText(text);
+row.appendChild(avatar);
+row.appendChild(bubble);
+msgs.appendChild(row);
+msgs.scrollTop = msgs.scrollHeight;
+return row;
+}
+
+function appendBubbleWithImages(role, text, images) {
+const msgs = document.getElementById('messages');
+const row = document.createElement('div');
+row.className = `bubble-row ${role}`;
+const avatar = document.createElement('div');
+avatar.className = `avatar ${role}`;
+avatar.textContent = role === 'ai' ? '🤖' : '👤';
+const bubble = document.createElement('div');
+bubble.className = `bubble ${role}`;
+let html = '';
+images.forEach(img => {
+html += `<img src="${img.previewUrl}" class="bubble-img" alt="imagem anexada">`;
+});
+if (text) html += formatText(text);
+bubble.innerHTML = html;
+row.appendChild(avatar);
+row.appendChild(bubble);
+msgs.appendChild(row);
+msgs.scrollTop = msgs.scrollHeight;
+return row;
+}
+
+function appendTyping() {
+const msgs = document.getElementById('messages');
+const row = document.createElement('div');
+row.className = 'bubble-row ai';
+row.innerHTML = `
+<div class="avatar ai">🤖</div>
+<div class="typing"><span></span><span></span><span></span></div>
+`;
+msgs.appendChild(row);
+msgs.scrollTop = msgs.scrollHeight;
+return row;
+}
+
+function formatText(text) {
+// Format numbered steps
+let html = text
+.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+// Bold **text**
+.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+// Numbered steps like "1. " or "Passo 1:"
+.replace(/^(\d+\.\s)(.+)$/gm, (m, num, content) => {
+const n = num.replace('.','').trim();
+return `<div class="step"><span class="step-num">${n}.</span><span>${content}</span></div>`;
+})
+// ⚠️ or ATENÇÃO lines
+.replace(/(^.*(ATENÇÃO|ATENÇÃO|⚠️|IMPORTANTE).*)$/gm, '<div class="alert">$1</div>')
+// Tags like [PRICE] [SULTS]
+.replace(/\[(PRICE|SULTS|CTT|Marketing|Assistência)\]/g, '<span class="tag">$1</span>')
+// Line breaks
+.replace(/\n/g, '<br>');
+return html;
+}
+</script>
+</body>
+</html>
